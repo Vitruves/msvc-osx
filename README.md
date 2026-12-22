@@ -76,13 +76,17 @@ The options are Microsoft's own, documented [here](https://learn.microsoft.com/c
 
 ## What is real, what is not
 
+<div align="center">
+
 | Piece | Origin |
-|---|---|
+|:---|:---|
 | Compiler: `cl`, `c1`, `c1xx`, `c2` | **Microsoft's binaries**, only patched in memory at load time |
 | C++ standard library, C headers | **Microsoft's** |
 | Windows SDK headers and import libraries | **Microsoft's** (Windows 11 SDK 26100), trimmed to what applications commonly use |
 | `link`, `lib`, `dumpbin` | Reimplemented here, imitating Microsoft's output |
 | CRT startup code (`msvcrt.lib`) | Reimplemented here, in [`crt/`](crt/) |
+
+</div>
 
 Compile errors and warnings are therefore the genuine article. The linker is a good check that your symbols resolve, but build the binaries you ship on Windows.
 
@@ -113,8 +117,10 @@ Microsoft publishes a build of MSVC that runs on Windows for ARM. Its instructio
 
 These projects were also compiled and linked for both x64 and ARM64, without changing their source (Windows resources aside: there is no resource compiler here):
 
+<div align="center">
+
 | Project | Language | Source files |
-|---|---|---|
+|:---|:---|---:|
 | Rufus | C | 218 |
 | curl 8.24 (CMake + Ninja, Schannel) | C | whole build |
 | UnRAR 7.30 | C++ | 52 |
@@ -122,6 +128,8 @@ These projects were also compiled and linked for both x64 and ARM64, without cha
 | Lua 5.5.1 | C | 33 |
 | {fmt} 12.2.1, `ranges-test` | C++20 | 7 |
 | SQLite 3.55.0 | C | 2 |
+
+</div>
 
 ## License
 
