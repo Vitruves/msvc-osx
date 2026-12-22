@@ -101,6 +101,8 @@ Microsoft publishes a build of MSVC that runs on Windows for ARM. Its instructio
 - **[`seh_arm64.c`](src/seh_arm64.c)** implements Windows exception unwinding, which the compiler relies on internally.
 - **[`coff_linker.c`](src/coff_linker.c)** produces the final `.exe` or `.dll`.
 
+The full story, with disassembly and a one-byte bug that walked 512 stack frames, is in [docs/how-it-works.md](docs/how-it-works.md).
+
 ## Limits
 
 - **Apple Silicon only.** The code relies on ARM64 macOS. Intel Macs and Linux are not supported yet; contributions are welcome.
