@@ -1,10 +1,6 @@
 <div align="center">
 
-```
-┏┳┓┏━┓╻ ╻┏━╸   ┏━┓┏━┓╻ ╻
-┃┃┃┗━┓┃┏┛┃  ╺━╸┃ ┃┗━┓┏╋┛
-╹ ╹┗━┛┗┛ ┗━╸   ┗━┛┗━┛╹ ╹
-```
+<img src="assets/logo.svg" alt="msvc-osx" width="440">
 
 ### Does it compile with MSVC? Now you can just check.
 
