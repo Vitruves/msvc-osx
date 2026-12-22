@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-15 # Apple Silicon
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install sevenzip
+      # Downloads MSVC and the SDK from Microsoft. Never upload toolchain/ as an artifact: its license forbids it.
+      - run: make ACCEPT_LICENSE=1
+      - run: make test
